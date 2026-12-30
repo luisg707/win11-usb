@@ -1,6 +1,16 @@
 # ASUS PRIME B840-PLUS WIFI drivers for Windows 11 x64
 
-The [main rebuild script](../../README.md#create-a-new-usb-on-mint) already includes the six core packages and three additional packages. Use the following command only to add the six core packages to an existing installer without formatting.
+## Rebuild the USB with all nine drivers
+
+Put your Windows 11 x64 ISO in the Downloads folder on Linux Mint and plug in a 16 GB or larger USB stick. **The rebuild erases the selected USB after confirmation.** Back it up first.
+
+```bash
+cd "$HOME/Downloads" && wget -nv -O win11-rebuild.sh 'https://raw.githubusercontent.com/luisg707/win11-usb/main/win11-usb.sh?b840=9' && sudo bash win11-rebuild.sh
+```
+
+Choose the ISO if prompted, check the USB model and capacity, then type the exact confirmation shown. Wait for **Done**. The [full instructions](../../README.md#create-a-new-usb-on-mint) explain each step. You can skip the command below after a rebuild.
+
+## Add six core drivers to an existing USB without formatting
 
 On Linux Mint, open the mounted Windows USB in your file manager. In the folder containing `setup.exe` and `sources`, choose **Open in Terminal**. Run the following command without sudo.
 
