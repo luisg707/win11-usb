@@ -89,7 +89,8 @@ check_mounts unmount
 mounts=$(lsblk -nro MOUNTPOINTS "$disk")
 [[ -z $mounts ]] || die "Drive still in use."
 check_disk
-printf 'label: gpt\ntype=U\n' | sfdisk --lock=yes --wipe always --wipe-partitions always "$disk"
+# Use an ordinary FAT32 LBA partition so Windows Setup can mount its own media.
+printf 'label: dos\ntype=c, bootable\n' | sfdisk --lock=yes --wipe always --wipe-partitions always "$disk"
 udevadm settle
 part=${disk}1
 check_disk
