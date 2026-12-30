@@ -4,7 +4,17 @@ Create a bootable **UEFI Windows Setup** USB from a [Microsoft Windows 11 ISO](h
 
 **Back up your USB first. The entire selected drive will be erased.** A 16 GB or larger removable USB stick is recommended. Keep the ISO on a different drive.
 
-## Run on Mint
+## Add ASUS PRIME B840-PLUS WIFI drivers to an existing USB
+
+Open a terminal inside the mounted USB folder that contains `setup.exe`. Paste this one line on Linux Mint. It uses `wget` and `unzip`, requires no sudo, and leaves the partition table and Windows files alone.
+
+```bash
+wget -nv -O b840-drivers.sh https://raw.githubusercontent.com/luisg707/win11-usb/main/Drivers/ASUS-B840-PLUS-WIFI/download.sh && bash b840-drivers.sh
+```
+
+If you see **Install driver to show hardware before language selection**, check the layout first. The original GPT EFI-only version of this installer produced that prompt in testing. If the script warns about a hidden EFI partition, rebuild with the current script below, then run the driver command again on the new USB. [Driver details and troubleshooting](Drivers/ASUS-B840-PLUS-WIFI/).
+
+## Create a new USB on Mint
 
 Download the [Bash script](https://raw.githubusercontent.com/luisg707/win11-usb/refs/heads/main/win11-usb.sh) or run these commands. Change the ISO filename to match yours.
 
