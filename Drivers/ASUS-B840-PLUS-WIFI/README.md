@@ -1,5 +1,7 @@
 # ASUS PRIME B840-PLUS WIFI drivers for Windows 11 x64
 
+The [main rebuild script](../../README.md#create-a-new-usb-on-mint) already includes the six core packages and three additional packages. Use the following command only to add the six core packages to an existing installer without formatting.
+
 On Linux Mint, open the mounted Windows USB in your file manager. In the folder containing `setup.exe` and `sources`, choose **Open in Terminal**. Run the following command without sudo.
 
 ```bash
@@ -28,3 +30,11 @@ If needed, first run `sudo apt install wget unzip`. Allow 220 MiB on the USB and
 - [ITE USB-C connector manager 1.3.8.17](https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/M6852/ITE_UCM_DRIVER_V1.3.8.17__WIN10_WIN11_64-bit.zip)
 
 The script pins the SHA-256 values published by ASUS for the first five packages. ASUS did not list a hash for the USB-C package, so its pin is the SHA-256 of the downloaded ASUS archive. Driver binaries stay on ASUS servers until you run the script.
+
+## Additional packages in the full rebuild
+
+- [Realtek audio 6.0.9888.1](https://dlcdnets.asus.com/pub/ASUS/MB/01AUDIO/DRV_Audio_RTK_SZ_RTK_W11_64_V6098881_20251024R.zip)
+- [AMD NPU 32.0.203.242](https://dlcdnets.asus.com/pub/ASUS/mb/15NPU/DRV_Chipset_AMD_NPU_SZ-TSD_W11_64_V320203242_20250225R.zip)
+- [AMD graphics 2026.11.23](https://dlcdnets.asus.com/pub/ASUS/mb/07VGA/DRV_VGA_AMD_AM5_SZ-TSD_W11_64_V20261123_20261211R.zip)
+
+These packages also use the SHA-256 values published by ASUS. They are copied for use after Windows installation on compatible hardware.
