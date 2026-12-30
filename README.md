@@ -6,12 +6,12 @@ Create a bootable **UEFI Windows Setup** USB from a [Microsoft Windows 11 ISO](h
 
 ## Run on Mint
 
-Download the [Bash script](https://raw.githubusercontent.com/luisg707/win11-usb/main/win11-usb.sh) or run these commands. Change the ISO filename to match yours.
+Download the [Bash script](https://raw.githubusercontent.com/luisg707/win11-usb/refs/heads/main/win11-usb.sh) or run these commands. Change the ISO filename to match yours.
 
 ```bash
 sudo apt update
 sudo apt install curl fdisk dosfstools wimtools rsync util-linux udev
-curl -fL https://raw.githubusercontent.com/luisg707/win11-usb/main/win11-usb.sh -o win11-usb.sh
+curl -fL https://raw.githubusercontent.com/luisg707/win11-usb/refs/heads/main/win11-usb.sh -o win11-usb.sh
 sudo bash win11-usb.sh "$HOME/Downloads/Win11.iso"
 ```
 
